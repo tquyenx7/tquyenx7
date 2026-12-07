@@ -266,6 +266,118 @@
           >
         </div>
       </div>
+
+      <!-- phần đnahs giá -->
+      <section id="reviews" style="margin: 48px auto; width: min(900px, 92%)">
+        <h2>Đánh giá &amp; Bình luận</h2>
+
+        <form id="review-form">
+          <fieldset>
+            <legend>Gửi đánh giá của bạn</legend>
+
+            <label for="reviewer-name">Tên hiển thị:</label>
+            <input
+              type="text"
+              id="reviewer-name"
+              name="reviewerName"
+              required
+            />
+
+            <label for="rating">Mức đánh giá:</label>
+            <select id="rating" name="rating" required>
+              <option value="5">5 sao - Rất tốt</option>
+              <option value="4">4 sao - Tốt</option>
+              <option value="3">3 sao - Bình thường</option>
+              <option value="2">2 sao - Chưa tốt</option>
+              <option value="1">1 sao - Tệ</option>
+            </select>
+
+            <label for="comment">Nội dung bình luận:</label>
+            <textarea id="comment" name="comment" rows="3" required></textarea>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit">Gửi bình luận</button>
+          </div>
+        </form>
+
+        <div
+          id="review-list"
+          style="
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          "
+        ></div>
+      </section>
+      <!-- script phần đánh giá -->
+      <script>
+        const reviewForm = document.getElementById("review-form");
+        const reviewList = document.getElementById("review-list");
+        const STORAGE_KEY = "page_reviews_v1";
+
+        function loadReviews() {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function saveReviews(items) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        }
+
+        function renderReviews() {
+          const items = loadReviews();
+          reviewList.innerHTML = "";
+
+          if (items.length === 0) {
+            reviewList.innerHTML =
+              "<p>Chưa có bình luận nào. Hãy là người đầu tiên đánh giá!</p>";
+            return;
+          }
+
+          items.forEach((item) => {
+            const card = document.createElement("div");
+            card.style.border = "1px solid #cbd5e1";
+            card.style.borderRadius = "8px";
+            card.style.padding = "12px 16px";
+
+            const stars =
+              "★".repeat(Number(item.rating)) +
+              "☆".repeat(5 - Number(item.rating));
+
+            const authorEl = document.createElement("strong");
+            authorEl.textContent = `${item.name} (${stars})`;
+
+            const commentEl = document.createElement("p");
+            commentEl.style.margin = "8px 0 0";
+            commentEl.textContent = item.comment;
+
+            card.appendChild(authorEl);
+            card.appendChild(commentEl);
+            reviewList.appendChild(card);
+          });
+        }
+
+        reviewForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const formData = new FormData(reviewForm);
+          const newItem = {
+            name: formData.get("reviewerName").trim(),
+            rating: formData.get("rating"),
+            comment: formData.get("comment").trim(),
+          };
+
+          if (!newItem.name || !newItem.comment) return;
+
+          const items = loadReviews();
+          items.unshift(newItem);
+          saveReviews(items);
+          renderReviews();
+          reviewForm.reset();
+        });
+
+        renderReviews();
+      </script>
       <br />
       <br />
       <br />
