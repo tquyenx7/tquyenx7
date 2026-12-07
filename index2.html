@@ -1,309 +1,127 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- CSS -->
-    <link rel="stylesheet" href="./style.css" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      form {
+        margin: 20vh auto;
+        width: 900px;
+      }
 
-    <!-- logo tab -->
-    <link rel="shortcut icon" href="./img/logo.jpg" type="image/x-icon" />
-    <!-- animation -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <title>Tquyenweb</title>
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 15px;
+        caret-color: #2563eb;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #94a3b8;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+
+      input[type="checkbox"],
+      input[type="radio"] {
+        width: auto;
+        accent-color: #2563eb;
+        cursor: pointer;
+      }
+
+      button[type="submit"] {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        background-color: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #1d4ed8;
+      }
+
+      :disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      a {
+        text-decoration: none;
+        color: white;
+      }
+      @media (max-width: 450px) {
+        form {
+          width: 50%;
+        }
+        h1 {
+          text-align: center;
+          color: cyan;
+          font-size: 40px;
+          font-weight: 700;
+          padding-top: 30px;
+          text-shadow: 2px 2px 4px red;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- <audio loop autoplay src="./media/sound web main.mp4"></audio> -->
-    <div data-aos="zoom-in">
-      <div class="container">
-        <a
-          style="text-decoration: none; color: black"
-          href="./secrettquyenx7.html"
-          class="secret-tquyenx7"
-          ><img class="box logo" src="./img/logo.jpg"
-        /></a>
+    <h1
+      style="
+        text-align: center;
+        color: cyan;
+        font-size: 100px;
+        font-weight: 700;
+        padding-top: 30px;
+        text-shadow: 2px 2px 4px red;
+      "
+    >
+      Đăng ký Tài khoản thưởng 360000000$
+    </h1>
+    <form action="/register" method="post">
+      <fieldset>
+        <legend>Thông tin tài khoản</legend>
 
-        <div class="box box1"><a href="#!">Sign up(making)</a></div>
-        <div class="box box2"><a href="./dlgprofile.html">DLG Profile</a></div>
-        <div class="box box3"><a href="./playlistsong.html">Songs</a></div>
-        <div class="box box4"><a href="./trollfriend.html">hihi</a></div>
-      </div>
-    </div>
+        <label for="username">Tên đăng nhập:</label>
+        <input type="text" id="username" name="username" required />
+        <label for="password">Mật khẩu:</label>
+        <input type="password" id="password" name="password" required />
+        <label for="birthday">Ngày sinh:</label>
+        <input type="date" id="birthday" name="birthday" required />
+        <label for="city">Khu vực:</label>
+        <select id="cities">
+          <option value=""></option>
+          <option value="Nghĩa Lộc">Nghĩa Lộc</option>
+          <option value="Đông Hiếu">Đông Hiếu</option>
+          <option value="Thái Hòa">Thái Hòa</option>
+        </select>
 
-    <div>
-      <br />
-      <br />
-      <br />
-      <br />
-      <hr />
-      <br />
-      <br />
-      <br />
-      <br />
-      <div data-aos="zoom-in">
-        <h3>tquyen AURA cháy tỏi , bá cháy bọ chét</h3>
-        <br />
-        <img
-          class="picture tquyen"
-          src="img/tquyen.jpg"
-          height="350"
-          alt="tquyen AURA cháy tỏi , bá cháy bọ chét"
-        />
-      </div>
-
-      <br />
-      <div data-aos="zoom-in"><h1 class="h1home">Tổng hợp Link Azota</h1></div>
-
-      <br />
-      <hr />
-      <br />
-      <div data-aos="fade-right">
-        <h2><b>Bài 1 : </b>LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO</h2>
-        <div class="azota azota1">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/de-thi/geh0fp"
-            target="_blank"
-          >
-            <p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="fade-left">
-        <h2><b>Bài 2 : </b>TRÍ TUỆ NHÂN TAO TRONG KHOA KHỌC VÀ ĐỜI SỐNG</h2>
-        <div class="azota azota2">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/de-thi/llu4qd"
-            target="_blank"
-          >
-            <p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="fade-right">
-        <h2><b>Bài 3 : </b>MỘT SỐ THIẾT BỊ MẠNG THÔNG DỤNG</h2>
-        <div class="azota azota3">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/oneivz"
-            target="_blank"
-          >
-            <p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="fade-left">
-        <h2><b>Bài 4 : </b>GIAO THỨC MẠNG</h2>
-        <div class="azota azota4">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/jwhcnp"
-            target="_blank"
-          >
-            <p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="fade-right">
-        <h2><b>Bài 5 : </b>THỰC HÀNH CHIA SẺ TÀI NGUYÊN TRÊN MẠNG</h2>
-        <div class="azota azota5">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/de-thi/feauti"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="fade-left">
-        <h2><b>Bài 6 : </b>Giao Tiếp và Ứng Xử Trên Không Gian Mạng</h2>
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/bbkv8i"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="fade-right">
-        <h2><b>Bài 7 : </b>HTML Và Tạo Trang WEB Đơn Giản</h2>
-        <div class="azota azota7">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/uaukk8"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="fade-left">
-        <h2><b>Bài 8 : </b>Định Dạng Văn Bản</h2>
-        <div class="azota azota8">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/x15ffz"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="fade-right">
-        <h2><b>Bài 9 : </b>Tạo Danh Sách Bảng</h2>
-        <div class="azota azota9">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/tl1ckp?nw=1"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="fade-left">
-        <h2><b>Bài 10 : </b>Tạo liên kết</h2>
-        <div class="azota azota8">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/gx4tjf"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="fade-right">
-        <h2>
-          <b>Bài 11 : </b>CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN VÀO
-          TRANG WEB
-        </h2>
-        <div class="azota azota9">
-          <a
-            class="link"
-            href="https://thptdonghieu.azota.vn/vi/de-thi/fe70ps"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <br />
-      <div data-aos="zoom-in"><h1 class="h1home">Tổng hợp Quiz</h1></div>
-      <hr />
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-Sinh học -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=18142627&source=liveDashboard"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-Tin học -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=05295395"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-Vật Lí -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=16363171&source=liveDashboard"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-Lịch Sử -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=35946851&source=liveDashboard"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-CNCN -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=30772643&source=liveDashboard"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <div data-aos="zoom-in">
-        <h2><b>Quiz-ENGLISH -</b> GK1</h2>
-
-        <div class="azota azota6">
-          <a
-            class="link"
-            href="https://wayground.com/join?gc=47529939&source=liveDashboard"
-            target="_blank"
-            ><p>Click here</p></a
-          >
-        </div>
-      </div>
-      <br />
-      <br />
-      <br />
-      <div class="footer">
-        <div class="footer part1">
-          <img class="footer-logo" src="./img/logo.jpg" alt="logo footer" />
-          <p class="footer-contact">Contact</p>
-          <p class="socials fb">
-            <a href="https://www.facebook.com/share/1EcqUTVa4V/?mibextid=wwXIfr"
-              >facebook
-              <img
-                class="logo-fb"
-                src="./img/facebooklog.png"
-                alt="logo facebook"
-            /></a>
-          </p>
-          <p class="socials tt">
-            <a href="https://www.tiktok.com/"
-              >tik tok
-              <img
-                class="logo-tiktok"
-                src="./img/tiktoklogo.png"
-                alt="tiktok"
-                logo
-            /></a>
-          </p>
-          <div class="copyright"></div>
-          <p>Bản quyền © 2026 Tquyenx7 .</p>
-          <p>Toàn bộ azota được trích dẫn từ : LeNguyen</p>
-          <img class="img-meme1" src="./img/hamster!!!!!.jpg" alt="meme-img" />
-          <img class="img-meme2" src="./img/hamster!!!!!.jpg" alt="meme-img" />
-          <p class="dlg-anm">DLG-Group</p>
-        </div>
-      </div>
-    </div>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
+        <label for="bio">Giới thiệu:</label>
+        <textarea id="bio" name="bio" rows="3"></textarea>
+      </fieldset>
+      <button type="submit"><a href="./main.html">Đăng ký</a></button>
+      <button type="reset">Nhập lại</button>
+    </form>
   </body>
 </html>
