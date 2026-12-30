@@ -9,7 +9,7 @@ html {
   width: 100%;
 }
 body {
-  background-image: url(./img/Black\ Hole\ Space\ Wallpaper\ _\ Dark\ 4K\ Cosmic\ AMOLED\ Phone\ Background.jpg);
+  background: #0b0f19; /* Đổi sang màu tối bạn thích, ví dụ #121212 hoặc #0b0f19 */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
