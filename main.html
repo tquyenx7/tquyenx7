@@ -13,6 +13,7 @@
     <title>Tquyenweb</title>
   </head>
   <body>
+    <div id="theme-fx" aria-hidden="true"></div>
     <div data-aos="zoom-in">
       <div class="container">
         <a
@@ -31,6 +32,17 @@
 
     <div>
       <br />
+      <div class="theme-switcher" role="group" aria-label="Chọn giao diện">
+        <button type="button" class="theme-btn" data-theme-choice="dark">
+          Dark
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="halloween">
+          Halloween
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="winter">
+          Winter
+        </button>
+      </div>
       <br />
       <br />
       <br />
@@ -241,6 +253,12 @@
       <br /><br /><br />
 
       <br />
+      <div style="text-align: center; margin: 20px 0">
+        <img
+          src="https://hits.sh/tquyenx7.github.io/tquyenx7/main.html.svg?label=Lượt%20truy%20cập&color=2ea043"
+          alt="Lượt truy cập"
+        />
+      </div>
       <br />
       <br />
       <div class="footer">
@@ -279,5 +297,115 @@
     <script>
       AOS.init();
     </script>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "site_theme";
+        const GISCUS_THEMES = {
+          dark: "dark",
+          halloween: "noborder_dark",
+          winter: "dark_dimmed",
+          ink: "light",
+        };
+
+        const buttons = document.querySelectorAll("[data-theme-choice]");
+        const fxLayer = document.getElementById("theme-fx");
+
+        function renderThemeEffects(theme) {
+          if (!fxLayer) return;
+          fxLayer.innerHTML = "";
+
+          const isWinter = theme === "winter";
+          const isHalloween = theme === "halloween";
+          if (!isWinter && !isHalloween) return;
+
+          const items = isWinter
+            ? ["❄", "❅", "❆", "•"]
+            : ["🍬", "🍭", "🍫", "🎃"];
+
+          const count = window.innerWidth < 768 ? 18 : 30; // Nhẹ máy hơn trên điện thoại
+
+          for (let i = 0; i < count; i++) {
+            const el = document.createElement("span");
+            el.className = "fx-item";
+            el.textContent = items[Math.floor(Math.random() * items.length)];
+
+            const size = isWinter
+              ? Math.random() * 14 + 10 // 10px - 24px
+              : Math.random() * 14 + 16; // 16px - 30px
+            const duration = Math.random() * 6 + 6; // 6s - 12s
+            const delay = Math.random() * -12; // Rơi rải đều ngay khi vừa bật
+            const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
+            const rot = isWinter
+              ? (Math.random() * 180).toFixed(0) + "deg"
+              : (Math.random() * 540 - 270).toFixed(0) + "deg";
+
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = size.toFixed(1) + "px";
+            el.style.animationDuration = duration.toFixed(2) + "s";
+            el.style.animationDelay = delay.toFixed(2) + "s";
+            el.style.setProperty("--fx-drift", drift);
+            el.style.setProperty("--fx-rot", rot);
+            el.style.setProperty("--fx-opacity", isWinter ? "0.85" : "0.95");
+
+            if (isWinter) {
+              el.style.color = "#e0f2fe";
+              el.style.textShadow = "0 0 8px rgba(186, 230, 253, 0.7)";
+            }
+
+            fxLayer.appendChild(el);
+          }
+        }
+
+        function syncGiscusTheme(theme) {
+          const iframe = document.querySelector("iframe.giscus-frame");
+          if (!iframe || !iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(
+            {
+              giscus: {
+                setConfig: {
+                  theme: GISCUS_THEMES[theme] || "dark",
+                },
+              },
+            },
+            "https://giscus.app",
+          );
+        }
+
+        function applyTheme(theme) {
+          const validTheme = GISCUS_THEMES[theme] ? theme : "dark";
+          document.documentElement.setAttribute("data-theme", validTheme);
+          localStorage.setItem(STORAGE_KEY, validTheme);
+
+          buttons.forEach((btn) => {
+            btn.classList.toggle(
+              "is-active",
+              btn.dataset.themeChoice === validTheme,
+            );
+          });
+
+          renderThemeEffects(validTheme);
+          syncGiscusTheme(validTheme);
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () =>
+            applyTheme(btn.dataset.themeChoice),
+          );
+        });
+
+        const saved = localStorage.getItem(STORAGE_KEY) || "dark";
+        applyTheme(saved);
+
+        window.addEventListener("message", (event) => {
+          if (event.origin !== "https://giscus.app") return;
+          if (event.data && event.data.giscus) {
+            const current = localStorage.getItem(STORAGE_KEY) || "dark";
+            syncGiscusTheme(current);
+          }
+        });
+      })();
+    </script>
+
   </body>
 </html>

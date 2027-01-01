@@ -371,3 +371,170 @@ h3 {
     height: auto;
   }
 }
+
+/* ===== CHỦ ĐỀ HALLOWEEN ===== */
+html[data-theme="halloween"] {
+  --bg: #120b16;
+  --surface: #1e1226;
+  --surface-2: #2a1736;
+  --border: rgba(251, 146, 60, 0.28);
+  --text: #fff7ed;
+  --muted: #fdba74;
+  --accent: #f97316;
+  --accent-2: #a855f7;
+  --accent-warm: #fb923c;
+}
+
+html[data-theme="halloween"] .button {
+  background: linear-gradient(135deg, #ea580c, #9333ea);
+}
+
+html[data-theme="halloween"] .azota {
+  background: linear-gradient(135deg, #f97316, #7e22ce);
+}
+
+html[data-theme="halloween"] .contact {
+  background: linear-gradient(135deg, #c2410c, #eab308);
+}
+
+/* ===== CHỦ ĐỀ WINTER ===== */
+html[data-theme="winter"] {
+  --bg: #081624;
+  --surface: #0f2438;
+  --surface-2: #16334f;
+  --border: rgba(186, 230, 253, 0.25);
+  --text: #f0f9ff;
+  --muted: #bae6fd;
+  --accent: #7dd3fc;
+  --accent-2: #38bdf8;
+  --accent-warm: #e0f2fe;
+}
+
+html[data-theme="winter"] .button {
+  background: linear-gradient(135deg, #0284c7, #bae6fd);
+}
+
+html[data-theme="winter"] .azota {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+}
+
+html[data-theme="winter"] .contact {
+  background: linear-gradient(135deg, #0ea5e9, #a5f3fc);
+}
+
+/* ===== THANH NÚT CHỌN GIAO DIỆN ===== */
+.theme-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px auto;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.theme-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-btn.is-active {
+  background: var(--accent);
+  color: #071019;
+  border-color: var(--accent);
+}
+/* ===== ÉP ĐỔI NỀN TOÀN TRANG THEO THEME ===== */
+html[data-theme="dark"] body {
+  background: #0b0f19 !important;
+  background-image: radial-gradient(
+    circle at top,
+    #131c31 0%,
+    #0b0f19 65%
+  ) !important;
+  background-attachment: fixed !important;
+}
+
+html[data-theme="halloween"] body {
+  background: #14081c !important;
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(249, 115, 22, 0.25) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(168, 85, 247, 0.28) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, #1a0b24 0%, #0f0714 100%) !important;
+  background-attachment: fixed !important;
+}
+
+html[data-theme="winter"] body {
+  background: #081e33 !important;
+  background-image:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(186, 230, 253, 0.22) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(56, 189, 248, 0.25) 0%,
+      transparent 45%
+    ),
+    linear-gradient(180deg, #0d2b47 0%, #061421 100%) !important;
+  background-attachment: fixed !important;
+}
+/* ===== HIỆU ỨNG RƠI THEO THEME ===== */
+#theme-fx {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Bấm xuyên qua được bình thường */
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.fx-item {
+  position: absolute;
+  top: -10vh;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: fx-fall linear infinite;
+}
+
+@keyframes fx-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--fx-opacity, 0.9);
+  }
+  90% {
+    opacity: var(--fx-opacity, 0.9);
+  }
+  100% {
+    transform: translate3d(var(--fx-drift, 30px), 115vh, 0)
+      rotate(var(--fx-rot, 360deg));
+    opacity: 0;
+  }
+}
