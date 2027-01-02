@@ -33,11 +33,11 @@
     <div>
       <br />
       <div class="theme-switcher" role="group" aria-label="Chọn giao diện">
-        <button type="button" class="theme-btn" data-theme-choice="dark">
-          Dark
-        </button>
         <button type="button" class="theme-btn" data-theme-choice="halloween">
           Halloween
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="dark">
+          Dark
         </button>
         <button type="button" class="theme-btn" data-theme-choice="winter">
           Winter
@@ -71,7 +71,7 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=18142627&source=liveDashboard"
+            href="https://wayground.com/join?gc=00647003&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -96,7 +96,7 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=05295395"
+            href="https://wayground.com/join?gc=64085851&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -121,7 +121,7 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=16363171&source=liveDashboard"
+            href="https://wayground.com/join?gc=02744155&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -147,7 +147,7 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=35946851&source=liveDashboard"
+            href="https://wayground.com/join?gc=26861403&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -172,7 +172,7 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=30772643&source=liveDashboard"
+            href="https://wayground.com/join?gc=64610139&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -197,7 +197,20 @@
         <div class="azota azota6">
           <a
             class="link"
-            href="https://wayground.com/join?gc=47529939&source=liveDashboard"
+            href="https://wayground.com/join?gc=66707291&source=liveDashboard"
+            target="_blank"
+            ><p>Click here</p></a
+          >
+        </div>
+      </div>
+
+      <div data-aos="zoom-in">
+        <h2><b>Quiz-ENGLISH -</b> <span style="color: aqua">CK1</span></h2>
+
+        <div class="azota azota6">
+          <a
+            class="link"
+            href="https://wayground.com/join?gc=33480539&source=liveDashboard"
             target="_blank"
             ><p>Click here</p></a
           >
@@ -317,6 +330,20 @@
 
           const isWinter = theme === "winter";
           const isHalloween = theme === "halloween";
+          if (theme === "dark") {
+            const soLuong = window.innerWidth < 768 ? 7 : 14;
+            for (let i = 0; i < soLuong; i++) {
+              const m = document.createElement("span");
+              m.className = "meteor";
+              m.style.left = 20 + Math.random() * 110 + "vw";
+              m.style.top = Math.random() * 50 - 10 + "vh";
+              m.style.width = 80 + Math.random() * 120 + "px";
+              m.style.animationDuration = 3 + Math.random() * 5 + "s";
+              m.style.animationDelay = Math.random() * 6 + "s";
+              fxLayer.appendChild(m);
+            }
+            return;
+          }
           if (!isWinter && !isHalloween) return;
 
           const items = isWinter
@@ -388,10 +415,32 @@
           syncGiscusTheme(validTheme);
         }
 
+        // Tải trước ảnh nền để lúc chuyển theme không bị trống
+        ["img/mchlw.jpg", "img/mcwinter.jpg"].forEach((src) => {
+          new Image().src = src;
+        });
+
         buttons.forEach((btn) => {
-          btn.addEventListener("click", () =>
-            applyTheme(btn.dataset.themeChoice),
-          );
+          btn.addEventListener("click", () => {
+            const theme = btn.dataset.themeChoice;
+            const root = document.documentElement;
+
+            // Bấm lại theme đang dùng thì không làm gì
+            if (root.getAttribute("data-theme") === theme) return;
+
+            // Trình duyệt cũ: đổi ngay, không hiệu ứng
+            if (!document.startViewTransition) {
+              applyTheme(theme);
+              return;
+            }
+
+            // Lấy tâm của nút làm điểm bắt đầu loang
+            const r = btn.getBoundingClientRect();
+            root.style.setProperty("--x", r.left + r.width / 2 + "px");
+            root.style.setProperty("--y", r.top + r.height / 2 + "px");
+
+            document.startViewTransition(() => applyTheme(theme));
+          });
         });
 
         const saved = localStorage.getItem(STORAGE_KEY) || "dark";
@@ -406,6 +455,5 @@
         });
       })();
     </script>
-
   </body>
 </html>

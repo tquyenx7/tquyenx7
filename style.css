@@ -460,47 +460,18 @@ html[data-theme="winter"] .contact {
 }
 /* ===== ÉP ĐỔI NỀN TOÀN TRANG THEO THEME ===== */
 html[data-theme="dark"] body {
-  background: #0b0f19 !important;
-  background-image: radial-gradient(
-    circle at top,
-    #131c31 0%,
-    #0b0f19 65%
-  ) !important;
-  background-attachment: fixed !important;
+  background-image: url(img/blackhole.jpg) !important;
+  background-size: cover;
 }
 
 html[data-theme="halloween"] body {
-  background: #14081c !important;
-  background-image:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(249, 115, 22, 0.25) 0%,
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 80% 10%,
-      rgba(168, 85, 247, 0.28) 0%,
-      transparent 50%
-    ),
-    linear-gradient(180deg, #1a0b24 0%, #0f0714 100%) !important;
-  background-attachment: fixed !important;
+  background-image: url(img/mchlw.jpg) !important;
+  background-size: cover;
 }
 
 html[data-theme="winter"] body {
-  background: #081e33 !important;
-  background-image:
-    radial-gradient(
-      circle at 15% 15%,
-      rgba(186, 230, 253, 0.22) 0%,
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 85% 25%,
-      rgba(56, 189, 248, 0.25) 0%,
-      transparent 45%
-    ),
-    linear-gradient(180deg, #0d2b47 0%, #061421 100%) !important;
-  background-attachment: fixed !important;
+  background-image: url(img/mcwinter.jpg) !important;
+  background-size: cover;
 }
 /* ===== HIỆU ỨNG RƠI THEO THEME ===== */
 #theme-fx {
@@ -537,4 +508,132 @@ html[data-theme="winter"] body {
       rotate(var(--fx-rot, 360deg));
     opacity: 0;
   }
+}
+/* ===== CHUYỂN THEME ===== */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-loang 0.8s ease-in-out;
+  mix-blend-mode: normal;
+}
+@keyframes theme-loang {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150% at var(--x) var(--y));
+  }
+}
+/* ===== SỬA HIỂN THỊ NHIỀU MÀN HÌNH ===== */
+html[data-theme="winter"] body,
+html[data-theme="halloween"] body {
+  background-image: none !important;
+}
+html[data-theme="winter"] body::before,
+html[data-theme="halloween"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(img/mcwinter.jpg) center / cover no-repeat;
+}
+html[data-theme="halloween"] body::before {
+  background-image: url(img/mchlw.jpg);
+}
+
+.footer {
+  height: auto;
+  min-height: 300px;
+}
+
+@media (max-width: 767.98px) {
+  .box.logo {
+    width: 70px;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .img-meme2 {
+    left: auto;
+  }
+}
+/* ===== THIÊN THẠCH (theme Dark) ===== */
+.meteor {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff);
+  opacity: 0;
+  animation: meteor-fall linear infinite;
+}
+.meteor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px #9cc9ff;
+}
+@keyframes meteor-fall {
+  0% {
+    transform: rotate(135deg) translateX(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    transform: rotate(135deg) translateX(120vmax);
+    opacity: 0;
+  }
+}
+
+/* Nền blackhole không bị phóng to trên điện thoại */
+html[data-theme="dark"] body {
+  background-image: none !important;
+}
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(img/blackhole.jpg) center / cover no-repeat;
+}
+/* ===== HÌNH THIÊN THẠCH ===== */
+.meteor {
+  height: 28px;
+  background: none;
+}
+/* Đuôi lửa */
+.meteor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 14px;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, #ff3d00 60%, #ffd166);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+/* Cục đá */
+.meteor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 28px;
+  border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+  background:
+    radial-gradient(circle at 35% 35%, #3b2418 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 60%, #3b2418 0 4px, transparent 5px),
+    radial-gradient(circle at 42% 74%, #3b2418 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 40%, #a8765a, #5c3a28 70%);
+  box-shadow:
+    inset -4px 0 6px #ffb347,
+    0 0 14px 4px #ff6a00;
 }
